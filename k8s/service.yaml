@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudtask-api-service
+  namespace: cloudtask
+spec:
+  # No EKS, "LoadBalancer" provisiona automaticamente um AWS Load Balancer.
+  type: LoadBalancer
+  selector:
+    app: cloudtask-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
